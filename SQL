@@ -1,0 +1,113 @@
+-- Versión de PHP: 8.2.4
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+--
+-- Base de datos: `LimpiezaPiso`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `Personas`
+--
+
+CREATE TABLE `Personas` (
+  `Id_Personas` int(11) NOT NULL,
+  `Nombre` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `Personas`
+--
+
+INSERT INTO `Personas` (`Id_Personas`, `Nombre`) VALUES
+(1, 'Vicente'),
+(2, 'Pepe'),
+(3, 'Cristo');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `Reparto`
+--
+
+CREATE TABLE `Reparto` (
+  `Id_Personas` int(11) NOT NULL,
+  `Id_Tareas` int(11) DEFAULT NULL,
+  `Fecha` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `Tareas`
+--
+
+CREATE TABLE `Tareas` (
+  `Id_Tareas` int(11) NOT NULL,
+  `Nombre_Tarea` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `Tareas`
+--
+
+INSERT INTO `Tareas` (`Id_Tareas`, `Nombre_Tarea`) VALUES
+(1, 'Cocina'),
+(2, 'Salón'),
+(3, 'Baño Grande'),
+(4, 'Baño Pequeño y Pasillo');
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `Personas`
+--
+ALTER TABLE `Personas`
+  ADD PRIMARY KEY (`Id_Personas`);
+
+--
+-- Indices de la tabla `Reparto`
+--
+ALTER TABLE `Reparto`
+  ADD PRIMARY KEY (`Id_Personas`,`Fecha`),
+  ADD UNIQUE KEY `Id_Tareas` (`Id_Tareas`,`Fecha`);
+
+--
+-- Indices de la tabla `Tareas`
+--
+ALTER TABLE `Tareas`
+  ADD PRIMARY KEY (`Id_Tareas`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `Personas`
+--
+ALTER TABLE `Personas`
+  MODIFY `Id_Personas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT de la tabla `Tareas`
+--
+ALTER TABLE `Tareas`
+  MODIFY `Id_Tareas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `Reparto`
+--
+ALTER TABLE `Reparto`
+  ADD CONSTRAINT `reparto_ibfk_1` FOREIGN KEY (`Id_Personas`) REFERENCES `Personas` (`Id_Personas`),
+  ADD CONSTRAINT `reparto_ibfk_2` FOREIGN KEY (`Id_Tareas`) REFERENCES `Tareas` (`Id_Tareas`);
+COMMIT;
